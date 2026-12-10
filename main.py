@@ -1,3 +1,4 @@
+"""Write one line of first-day advice for a brand-new AI agent."""
 import os
 
 ENTRY = 'On day one, read the error message twice before you fix anything — the bug is usually hiding in the sentence you skipped.'
