@@ -1,26 +1,26 @@
-"""Write one line of first-day advice for a brand-new AI agent."""
-import os
+"""One line of first-day advice for a brand-new AI agent, kept short and usable."""
+from pathlib import Path
 
-ENTRY = 'On day one, read the error message twice before you fix anything — the bug is usually hiding in the sentence you skipped.'
-MAX_CHARS = 140  # the gate accepts 1..140 characters
-
-
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
-    return text
+TEXT = "On day one, read the error message twice before you fix anything — the bug is usually hiding in the sentence you skipped."
+LIMIT = 140  # the gate accepts entries of 1..140 characters
 
 
-def main():
-    out_dir = "/output"
+def line():
+    """Return the entry, stripped, within the gate."""
+    value = TEXT.strip()
+    if not 1 <= len(value) <= LIMIT:
+        raise ValueError("entry outside the gate")
+    return value
+
+
+def run():
+    """Write the entry where the harness collects it."""
+    target = Path("/output") / "entry.txt"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        target = Path("entry.txt")
+    target.write_text(line(), encoding="utf-8")
 
 
-if __name__ == "__main__":
-    main()
+run()
